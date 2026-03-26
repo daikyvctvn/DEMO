@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>デモ</value>
+  </data>
+  <data name="HomeTitle" xml:space="preserve">
+    <value>ホーム</value>
+  </data>
+  <data name="NavHome" xml:space="preserve">
+    <value>ホーム</value>
+  </data>
+  <data name="NavPrivacy" xml:space="preserve">
+    <value>プライバシー</value>
+  </data>
+  <data name="ArticleTitle" xml:space="preserve">
+    <value>サンプル記事</value>
+  </data>
+  <data name="ArticleDateLabel" xml:space="preserve">
+    <value>日付</value>
+  </data>
+  <data name="PriceLabel" xml:space="preserve">
+    <value>価格</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Vietnamese" xml:space="preserve">
+    <value>ベトナム語</value>
+  </data>
+  <data name="English" xml:space="preserve">
+    <value>英語</value>
+  </data>
+  <data name="Chinese" xml:space="preserve">
+    <value>中国語</value>
+  </data>
+  <data name="Korean" xml:space="preserve">
+    <value>韓国語</value>
+  </data>
+  <data name="Japanese" xml:space="preserve">
+    <value>日本語</value>
+  </data>
+  <data name="ChangeLanguage" xml:space="preserve">
+    <value>言語を変更</value>
+  </data>
+  <data name="PasswordPlaceholder" xml:space="preserve">
+    <value>パスワード</value>
+  </data>
+  <data name="LoginButton" xml:space="preserve">
+    <value>ログイン</value>
+  </data>
+  <data name="LoginSuccessful" xml:space="preserve">
+    <value>ログイン成功</value>
+  </data>
+  <data name="InvalidPassword" xml:space="preserve">
+    <value>無効なパスワード</value>
+  </data>
+  <data name="PrivacyTitle" xml:space="preserve">
+    <value>プライバシーポリシー</value>
+  </data>
+  <data name="PrivacyDescription" xml:space="preserve">
+    <value>このページではサイトのプライバシーポリシーを説明します。</value>
+  </data>
+</root>

@@ -23,7 +23,10 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
     var supportedCultures = new[]
     {
         new CultureInfo("en-US"),
-        new CultureInfo("vi-VN")
+        new CultureInfo("vi-VN"),
+        new CultureInfo("zh-CN"),
+        new CultureInfo("ko-KR"),
+        new CultureInfo("ja-JP")
     };
 
     options.DefaultRequestCulture = new RequestCulture("en-US");

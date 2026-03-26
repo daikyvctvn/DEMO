@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>演示</value>
+  </data>
+  <data name="HomeTitle" xml:space="preserve">
+    <value>首页</value>
+  </data>
+  <data name="NavHome" xml:space="preserve">
+    <value>首页</value>
+  </data>
+  <data name="NavPrivacy" xml:space="preserve">
+    <value>隐私</value>
+  </data>
+  <data name="ArticleTitle" xml:space="preserve">
+    <value>示例文章</value>
+  </data>
+  <data name="ArticleDateLabel" xml:space="preserve">
+    <value>日期</value>
+  </data>
+  <data name="PriceLabel" xml:space="preserve">
+    <value>价格</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Vietnamese" xml:space="preserve">
+    <value>越南语</value>
+  </data>
+  <data name="English" xml:space="preserve">
+    <value>英语</value>
+  </data>
+  <data name="Chinese" xml:space="preserve">
+    <value>中文</value>
+  </data>
+  <data name="Korean" xml:space="preserve">
+    <value>韩语</value>
+  </data>
+  <data name="Japanese" xml:space="preserve">
+    <value>日语</value>
+  </data>
+  <data name="ChangeLanguage" xml:space="preserve">
+    <value>切换语言</value>
+  </data>
+  <data name="PasswordPlaceholder" xml:space="preserve">
+    <value>密码</value>
+  </data>
+  <data name="LoginButton" xml:space="preserve">
+    <value>登录</value>
+  </data>
+  <data name="LoginSuccessful" xml:space="preserve">
+    <value>登录成功</value>
+  </data>
+  <data name="InvalidPassword" xml:space="preserve">
+    <value>密码无效</value>
+  </data>
+  <data name="PrivacyTitle" xml:space="preserve">
+    <value>隐私政策</value>
+  </data>
+  <data name="PrivacyDescription" xml:space="preserve">
+    <value>此页面用于说明网站的隐私政策。</value>
+  </data>
+</root>

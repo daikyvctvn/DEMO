@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>데모</value>
+  </data>
+  <data name="HomeTitle" xml:space="preserve">
+    <value>홈</value>
+  </data>
+  <data name="NavHome" xml:space="preserve">
+    <value>홈</value>
+  </data>
+  <data name="NavPrivacy" xml:space="preserve">
+    <value>개인정보</value>
+  </data>
+  <data name="ArticleTitle" xml:space="preserve">
+    <value>샘플 글</value>
+  </data>
+  <data name="ArticleDateLabel" xml:space="preserve">
+    <value>날짜</value>
+  </data>
+  <data name="PriceLabel" xml:space="preserve">
+    <value>가격</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="Vietnamese" xml:space="preserve">
+    <value>베트남어</value>
+  </data>
+  <data name="English" xml:space="preserve">
+    <value>영어</value>
+  </data>
+  <data name="Chinese" xml:space="preserve">
+    <value>중국어</value>
+  </data>
+  <data name="Korean" xml:space="preserve">
+    <value>한국어</value>
+  </data>
+  <data name="Japanese" xml:space="preserve">
+    <value>일본어</value>
+  </data>
+  <data name="ChangeLanguage" xml:space="preserve">
+    <value>언어 변경</value>
+  </data>
+  <data name="PasswordPlaceholder" xml:space="preserve">
+    <value>비밀번호</value>
+  </data>
+  <data name="LoginButton" xml:space="preserve">
+    <value>로그인</value>
+  </data>
+  <data name="LoginSuccessful" xml:space="preserve">
+    <value>로그인 성공</value>
+  </data>
+  <data name="InvalidPassword" xml:space="preserve">
+    <value>잘못된 비밀번호</value>
+  </data>
+  <data name="PrivacyTitle" xml:space="preserve">
+    <value>개인정보 처리방침</value>
+  </data>
+  <data name="PrivacyDescription" xml:space="preserve">
+    <value>이 페이지는 사이트의 개인정보 처리방침을 설명합니다.</value>
+  </data>
+</root>

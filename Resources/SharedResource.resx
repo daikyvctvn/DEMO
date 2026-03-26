@@ -42,6 +42,15 @@
   <data name="English" xml:space="preserve">
     <value>English</value>
   </data>
+  <data name="Chinese" xml:space="preserve">
+    <value>Chinese</value>
+  </data>
+  <data name="Korean" xml:space="preserve">
+    <value>Korean</value>
+  </data>
+  <data name="Japanese" xml:space="preserve">
+    <value>Japanese</value>
+  </data>
   <data name="ChangeLanguage" xml:space="preserve">
     <value>Change</value>
   </data>

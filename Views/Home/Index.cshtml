@@ -4,13 +4,22 @@
 @{
     ViewData["Title"] = SharedLocalizer["HomeTitle"];
     var currentCulture = CultureInfo.CurrentCulture;
-    var isVietnamese = currentCulture.Name == "vi-VN";
-    var articleDate = isVietnamese
-        ? new DateTime(2026, 3, 24).ToString("dd/MM/yyyy", currentCulture)
-        : new DateTime(2026, 3, 24).ToString("MMMM d, yyyy", currentCulture);
-    var price = isVietnamese
-        ? string.Format(CultureInfo.GetCultureInfo("vi-VN"), "{0:N0} \u20AB", 500000m)
-        : 20m.ToString("C", currentCulture);
+    var articleDate = currentCulture.Name switch
+    {
+        "vi-VN" => new DateTime(2026, 3, 24).ToString("dd/MM/yyyy", currentCulture),
+        "zh-CN" => new DateTime(2026, 3, 24).ToString("yyyy年M月d日", currentCulture),
+        "ko-KR" => new DateTime(2026, 3, 24).ToString("yyyy년 M월 d일", currentCulture),
+        "ja-JP" => new DateTime(2026, 3, 24).ToString("yyyy年M月d日", currentCulture),
+        _ => new DateTime(2026, 3, 24).ToString("MMMM d, yyyy", currentCulture)
+    };
+    var price = currentCulture.Name switch
+    {
+        "vi-VN" => string.Format(CultureInfo.GetCultureInfo("vi-VN"), "{0:N0} \u20AB", 500000m),
+        "zh-CN" => 45m.ToString("C", currentCulture),
+        "ko-KR" => 28000m.ToString("C0", currentCulture),
+        "ja-JP" => 3000m.ToString("C0", currentCulture),
+        _ => 20m.ToString("C", currentCulture)
+    };
 }
 
 <div class="text-center">
@@ -25,6 +34,9 @@
     <select id="languageSelect">
         <option id="optionEnglish" value="en-US" selected="@(currentCulture.Name == "en-US")">@SharedLocalizer["English"]</option>
         <option id="optionVietnamese" value="vi-VN" selected="@(currentCulture.Name == "vi-VN")">@SharedLocalizer["Vietnamese"]</option>
+        <option id="optionChinese" value="zh-CN" selected="@(currentCulture.Name == "zh-CN")">@SharedLocalizer["Chinese"]</option>
+        <option id="optionKorean" value="ko-KR" selected="@(currentCulture.Name == "ko-KR")">@SharedLocalizer["Korean"]</option>
+        <option id="optionJapanese" value="ja-JP" selected="@(currentCulture.Name == "ja-JP")">@SharedLocalizer["Japanese"]</option>
     </select>
     <button id="changeLang" type="button">@SharedLocalizer["ChangeLanguage"]</button>
 </div>
@@ -53,6 +65,10 @@
         document.getElementById('langLabel').innerText = `${translations.Language || '@SharedLocalizer["Language"]'}:`;
         document.getElementById('optionEnglish').innerText = translations.English || '@SharedLocalizer["English"]';
         document.getElementById('optionVietnamese').innerText = translations.Vietnamese || '@SharedLocalizer["Vietnamese"]';
+        document.getElementById('optionChinese').innerText = translations.Chinese || '@SharedLocalizer["Chinese"]';
+        document.getElementById('optionKorean').innerText = translations.Korean || '@SharedLocalizer["Korean"]';
+        document.getElementById('optionJapanese').innerText = translations.Japanese || '@SharedLocalizer["Japanese"]';
+        document.getElementById('languageSelect').value = translations.CurrentCulture || '@currentCulture.Name';
         document.getElementById('changeLang').innerText = translations.ChangeLanguage || '@SharedLocalizer["ChangeLanguage"]';
         document.getElementById('password').placeholder = translations.PasswordPlaceholder || '@SharedLocalizer["PasswordPlaceholder"]';
         document.getElementById('loginBtn').innerText = translations.LoginButton || '@SharedLocalizer["LoginButton"]';
