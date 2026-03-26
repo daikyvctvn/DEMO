@@ -10,7 +10,6 @@ namespace Demo.Controllers;
 public class HomeController : Controller
 {
     private readonly IStringLocalizer<SharedResource> _localizer;
-    private static readonly DateTime DemoDate = new(2026, 3, 24);
 
     public HomeController(IStringLocalizer<SharedResource> localizer)
     {
@@ -27,8 +26,6 @@ public class HomeController : Controller
     public IActionResult GetTranslations()
     {
         var culture = CultureInfo.CurrentCulture;
-        var formattedDate = GetFormattedDate(culture);
-        var formattedPrice = GetFormattedPrice(culture);
 
         return Json(new Dictionary<string, string>
         {
@@ -37,11 +34,6 @@ public class HomeController : Controller
             ["HomeTitle"] = _localizer["HomeTitle"],
             ["NavHome"] = _localizer["NavHome"],
             ["NavPrivacy"] = _localizer["NavPrivacy"],
-            ["ArticleTitle"] = _localizer["ArticleTitle"],
-            ["ArticleDateLabel"] = _localizer["ArticleDateLabel"],
-            ["ArticleDateValue"] = formattedDate,
-            ["PriceLabel"] = _localizer["PriceLabel"],
-            ["PriceValue"] = formattedPrice,
             ["Language"] = _localizer["Language"],
             ["Vietnamese"] = _localizer["Vietnamese"],
             ["English"] = _localizer["English"],
@@ -97,24 +89,4 @@ public class HomeController : Controller
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
-
-    private static string GetFormattedDate(CultureInfo culture) =>
-        culture.Name switch
-        {
-            "vi-VN" => DemoDate.ToString("dd/MM/yyyy", culture),
-            "zh-CN" => DemoDate.ToString("yyyy年M月d日", culture),
-            "ko-KR" => DemoDate.ToString("yyyy년 M월 d일", culture),
-            "ja-JP" => DemoDate.ToString("yyyy年M月d日", culture),
-            _ => DemoDate.ToString("MMMM d, yyyy", culture)
-        };
-
-    private static string GetFormattedPrice(CultureInfo culture) =>
-        culture.Name switch
-        {
-            "vi-VN" => string.Format(CultureInfo.GetCultureInfo("vi-VN"), "{0:N0} \u20AB", 500000m),
-            "zh-CN" => 45m.ToString("C", culture),
-            "ko-KR" => 28000m.ToString("C0", culture),
-            "ja-JP" => 3000m.ToString("C0", culture),
-            _ => 20m.ToString("C", culture)
-        };
 }
