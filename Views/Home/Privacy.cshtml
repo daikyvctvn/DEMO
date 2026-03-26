@@ -1,0 +1,9 @@
+@inject IStringLocalizer<Demo.SharedResource> SharedLocalizer
+
+@{
+    ViewData["Title"] = SharedLocalizer["PrivacyTitle"];
+}
+
+<h1>@SharedLocalizer["PrivacyTitle"]</h1>
+
+<p>@SharedLocalizer["PrivacyDescription"]</p>

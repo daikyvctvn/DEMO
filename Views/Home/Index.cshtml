@@ -1,0 +1,82 @@
+@inject IStringLocalizer<Demo.SharedResource> SharedLocalizer
+@using System.Globalization
+
+@{
+    ViewData["Title"] = SharedLocalizer["HomeTitle"];
+    var currentCulture = CultureInfo.CurrentCulture;
+    var isVietnamese = currentCulture.Name == "vi-VN";
+    var articleDate = isVietnamese
+        ? new DateTime(2026, 3, 24).ToString("dd/MM/yyyy", currentCulture)
+        : new DateTime(2026, 3, 24).ToString("MMMM d, yyyy", currentCulture);
+    var price = isVietnamese
+        ? string.Format(CultureInfo.GetCultureInfo("vi-VN"), "{0:N0} \u20AB", 500000m)
+        : 20m.ToString("C", currentCulture);
+}
+
+<div class="text-center">
+    <h1 class="display-4" id="homeTitle">@SharedLocalizer["HomeTitle"]</h1>
+    <p id="articleTitle">@SharedLocalizer["ArticleTitle"]</p>
+    <p id="articleDate">@SharedLocalizer["ArticleDateLabel"]: @articleDate</p>
+    <p id="price">@SharedLocalizer["PriceLabel"]: @price</p>
+</div>
+
+<div class="mb-3">
+    <label id="langLabel" for="languageSelect">@SharedLocalizer["Language"]:</label>
+    <select id="languageSelect">
+        <option id="optionEnglish" value="en-US" selected="@(currentCulture.Name == "en-US")">@SharedLocalizer["English"]</option>
+        <option id="optionVietnamese" value="vi-VN" selected="@(currentCulture.Name == "vi-VN")">@SharedLocalizer["Vietnamese"]</option>
+    </select>
+    <button id="changeLang" type="button">@SharedLocalizer["ChangeLanguage"]</button>
+</div>
+
+<div class="mb-3" id="notification"></div>
+
+<div>
+    <input type="password" id="password" placeholder="@SharedLocalizer["PasswordPlaceholder"]" />
+    <button id="loginBtn" type="button">@SharedLocalizer["LoginButton"]</button>
+</div>
+
+<script>
+    let translations = {};
+
+    function updateUI() {
+        document.documentElement.lang = translations.CurrentCulture || document.documentElement.lang;
+        document.getElementById('navbarBrand').innerText = translations.AppName || '@SharedLocalizer["AppName"]';
+        document.getElementById('footerAppName').innerText = translations.AppName || '@SharedLocalizer["AppName"]';
+        document.getElementById('navHome').innerText = translations.NavHome || '@SharedLocalizer["NavHome"]';
+        document.getElementById('navPrivacy').innerText = translations.NavPrivacy || '@SharedLocalizer["NavPrivacy"]';
+        document.getElementById('footerPrivacy').innerText = translations.NavPrivacy || '@SharedLocalizer["NavPrivacy"]';
+        document.getElementById('homeTitle').innerText = translations.HomeTitle || '@SharedLocalizer["HomeTitle"]';
+        document.getElementById('articleTitle').innerText = translations.ArticleTitle || '@SharedLocalizer["ArticleTitle"]';
+        document.getElementById('articleDate').innerText = `${translations.ArticleDateLabel || '@SharedLocalizer["ArticleDateLabel"]'}: ${translations.ArticleDateValue || '@articleDate'}`;
+        document.getElementById('price').innerText = `${translations.PriceLabel || '@SharedLocalizer["PriceLabel"]'}: ${translations.PriceValue || '@price'}`;
+        document.getElementById('langLabel').innerText = `${translations.Language || '@SharedLocalizer["Language"]'}:`;
+        document.getElementById('optionEnglish').innerText = translations.English || '@SharedLocalizer["English"]';
+        document.getElementById('optionVietnamese').innerText = translations.Vietnamese || '@SharedLocalizer["Vietnamese"]';
+        document.getElementById('changeLang').innerText = translations.ChangeLanguage || '@SharedLocalizer["ChangeLanguage"]';
+        document.getElementById('password').placeholder = translations.PasswordPlaceholder || '@SharedLocalizer["PasswordPlaceholder"]';
+        document.getElementById('loginBtn').innerText = translations.LoginButton || '@SharedLocalizer["LoginButton"]';
+        document.getElementById('notification').innerText = '';
+    }
+
+    async function loadTranslations() {
+        const response = await fetch('/Home/GetTranslations');
+        translations = await response.json();
+        updateUI();
+    }
+
+    document.getElementById('changeLang').addEventListener('click', async function () {
+        const culture = document.getElementById('languageSelect').value;
+        await fetch(`/Home/SetCulture?culture=${encodeURIComponent(culture)}`, { method: 'POST' });
+        await loadTranslations();
+    });
+
+    document.getElementById('loginBtn').addEventListener('click', async function () {
+        const password = document.getElementById('password').value;
+        const response = await fetch(`/Home/Login?password=${encodeURIComponent(password)}`, { method: 'POST' });
+        const data = await response.json();
+        document.getElementById('notification').innerText = data.message;
+    });
+
+    loadTranslations();
+</script>
